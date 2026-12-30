@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="52">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>2</ID>
+      <Description>"Activate Me!"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+aobscanmodule(INJECT,GameAssembly.dll,F3 0F 10 80 9C 00 00 00 48 83 C4 10 5F C3 CC CC CC 48 89 4C 24 08 57 48 83 EC 10 48 8B 44 24 20 F3 0F 10 40 7C)
+alloc(newmem,$1000,INJECT)
+
+label(code)
+label(return)
+label(myBase)
+registersymbol(myBase)
+
+newmem:
+  mov [myBase],rax
+
+code:
+  movss xmm0,[rax+0000009C]
+  jmp return
+
+myBase:
+  dq 0
+
+INJECT:
+  jmp newmem
+  nop 3
+return:
+registersymbol(INJECT)
+
+[DISABLE]
+
+INJECT:
+  db F3 0F 10 80 9C 00 00 00
+
+unregistersymbol(INJECT)
+unregistersymbol(myBase)
+dealloc(newmem)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>3</ID>
+          <Description>"Health"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>myBase</Address>
+          <Offsets>
+            <Offset>9C</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"Stamina"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>myBase</Address>
+          <Offsets>
+            <Offset>A4</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
